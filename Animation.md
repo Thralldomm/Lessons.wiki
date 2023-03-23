@@ -1,5 +1,6 @@
 ## Movement
 
+***
 ### Changing objects height, width, margins, opacity to make it move
 
 
@@ -92,11 +93,14 @@
 </Window>
 
 ```
+*** 
 
 ### Double Animation + Storyboard
 
 ![blinking circle](https://github.com/Thralldomm/Lessons/blob/main/circle.gif?raw=true)
 
+
+#### CS:
 ```
 // cs
 public void Animation(int length, double repetition)
@@ -105,9 +109,9 @@ public void Animation(int length, double repetition)
             {
                 From = 1.0,
                 To = 0.0,
+                //AutoReverse = true, 
                 Duration = new Duration(TimeSpan.FromMilliseconds(length)),
-                RepeatBehavior = RepeatBehavior.Forever
-
+                RepeatBehavior = RepeatBehavior.Forever 
             };
             Storyboard storyboard = new Storyboard();
             storyboard.Children.Add(animation);
@@ -121,8 +125,7 @@ public void Animation(int length, double repetition)
             Animation(600, 6.0); 
         }
 ```
-
-
+ 
 ```
 <!-- xaml -->
 <Rectangle Width="300"
@@ -133,3 +136,32 @@ public void Animation(int length, double repetition)
                   Name="Circle"
                    />
 ```
+
+
+#### XAML:
+
+```
+ <Rectangle
+                Name="MyRectangle"
+                Width="100" 
+                Height="100"
+                Fill="Blue">
+            <Rectangle.Triggers>
+                <!-- Animates the rectangle's opacity. -->
+                <EventTrigger RoutedEvent="Rectangle.Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation
+                                    Storyboard.TargetName="MyRectangle" 
+                                    Storyboard.TargetProperty="Opacity"
+                                    From="1.0" To="0.0" Duration="0:0:5" 
+                                    AutoReverse="True" RepeatBehavior="Forever"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Rectangle.Triggers>
+        </Rectangle>
+
+
+```
+
