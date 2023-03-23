@@ -164,4 +164,70 @@ public void Animation(int length, double repetition)
 
 
 ```
+***
 
+### Aнимации по ключевым кадрам  DoubleAnimationUsingKeyFrames
+
+![floating square using Key Frames](https://github.com/Thralldomm/Lessons/blob/main/keyframe_square.gif?raw=true)
+
+
+```
+<!-- xaml -->
+ <Border Width="400" BorderBrush="Black">
+
+            <Rectangle Fill="Blue" 
+      Width="50" Height="50"
+      HorizontalAlignment="Left">
+                <Rectangle.RenderTransform>
+                    <TranslateTransform 
+          x:Name="MyAnimatedTranslateTransform" 
+          X="0" Y="0" />
+                </Rectangle.RenderTransform>
+                <Rectangle.Triggers>
+                    <EventTrigger RoutedEvent="Rectangle.MouseLeftButtonDown">
+                        <BeginStoryboard>
+                            <Storyboard>
+
+                                <!-- Animate the TranslateTransform's X property
+                   from 0 to 350, then 50,
+                   then 200 over 10 seconds. -->
+
+                                <DoubleAnimationUsingKeyFrames
+                Storyboard.TargetName="MyAnimatedTranslateTransform"
+                Storyboard.TargetProperty="X"
+                Duration="0:0:10">
+                                    <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0" />
+                                    <LinearDoubleKeyFrame Value="190" KeyTime="0:0:2:50" />
+                                    <LinearDoubleKeyFrame Value="350" KeyTime="0:0:5" />
+                                    <LinearDoubleKeyFrame Value="190" KeyTime="0:0:7:50" />
+                                    <LinearDoubleKeyFrame Value="0" KeyTime="0:0:10" />
+                                </DoubleAnimationUsingKeyFrames>
+
+                                <DoubleAnimationUsingKeyFrames
+                Storyboard.TargetName="MyAnimatedTranslateTransform"
+                Storyboard.TargetProperty="Y"
+                Duration="0:0:10">
+                                    <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0" />
+                                    <LinearDoubleKeyFrame Value="-75" KeyTime="0:0:1" />
+                                    <LinearDoubleKeyFrame Value="-130" KeyTime="0:0:2" />
+                                    <LinearDoubleKeyFrame Value="-150" KeyTime="0:0:2:50" />
+                                    <LinearDoubleKeyFrame Value="-130" KeyTime="0:0:3" />
+                                    <LinearDoubleKeyFrame Value="-75" KeyTime="0:0:4" />
+                                    <LinearDoubleKeyFrame Value="0" KeyTime="0:0:5" />
+
+                                    <LinearDoubleKeyFrame Value="75" KeyTime="0:0:6" />
+                                    <LinearDoubleKeyFrame Value="130" KeyTime="0:0:7" />
+                                    <LinearDoubleKeyFrame Value="150" KeyTime="0:0:7:50" />
+                                    <LinearDoubleKeyFrame Value="130" KeyTime="0:0:8" />
+                                    <LinearDoubleKeyFrame Value="75" KeyTime="0:0:9" />
+                                    <LinearDoubleKeyFrame Value="0" KeyTime="0:0:10" />
+ 
+                                </DoubleAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Rectangle.Triggers>
+            </Rectangle>
+        </Border>
+
+```
