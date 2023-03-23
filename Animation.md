@@ -1,0 +1,90 @@
+### Changing objects height, width, margins, opacity to make it move
+
+
+
+```
+//cs
+ public partial class MainWindow : Window
+    {
+        
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            Rect2_Move();
+             
+        }
+        private void Grid_KeyDown(object sender, KeyEventArgs e)
+        {
+            if(Key.Space == e.Key)  
+                Rect1_Jump();
+         
+        }
+
+        public async void Rect2_Move() 
+        {
+            int i = -200;
+
+            while (true)
+            {
+                await Task.Delay(20);
+                Rect2.Margin = new Thickness(0,  0, i += 20, 10);
+                if (i >= 800)
+                {
+                    Rect2.Margin = new Thickness(0, 0, -200, 10);
+                    i = -200;
+                }
+            }
+             
+
+        }
+
+        public async void  Rect1_Jump( )
+        {
+            int i = 30;
+
+           while(i< 200)
+            {
+                await Task.Delay(30);
+                Rect.Margin = new Thickness(5, 0, 200, i+=10);
+            }
+            while (i > 30)
+            {
+                await Task.Delay(30);
+                Rect.Margin = new Thickness(5, 0, 200, i-=10);
+            }
+
+        }
+
+     
+    }
+
+```
+
+
+```
+<!-- xaml -->
+<Window  ...
+        KeyDown="Grid_KeyDown"
+        >
+    <Grid > 
+        <Rectangle Width="200"
+                   Height="200"
+                   Fill="Aqua"
+                   Opacity="200"
+                   Margin="5, 0, 200, 30"
+                   VerticalAlignment="Bottom"
+                   Name="Rect"/>
+
+        <Rectangle Width="150"
+                   Name="Rect2"
+                   Height="90"
+                   Fill="Black"
+                   VerticalAlignment="Bottom"
+                   HorizontalAlignment="Right"
+                   Margin="0, 0, -200, 10"/>
+         
+    </Grid>
+</Window>
+
+```
