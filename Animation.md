@@ -1,6 +1,6 @@
 ## Movement
 
-#### Changing objects height, width, margins, opacity to make it move
+### Changing objects height, width, margins, opacity to make it move
 
 
 
@@ -91,4 +91,45 @@
     </Grid>
 </Window>
 
+```
+
+### Double Animation + Storyboard
+
+![blinking circle](https://github.com/Thralldomm/Lessons/blob/main/circle.gif?raw=true)
+
+```
+// cs
+public void Animation(int length, double repetition)
+        { 
+            DoubleAnimation animation = new DoubleAnimation
+            {
+                From = 1.0,
+                To = 0.0,
+                Duration = new Duration(TimeSpan.FromMilliseconds(length)),
+                RepeatBehavior = RepeatBehavior.Forever
+
+            };
+            Storyboard storyboard = new Storyboard();
+            storyboard.Children.Add(animation);
+            Storyboard.SetTarget(animation, Circle);
+            Storyboard.SetTargetProperty(animation, new PropertyPath("Opacity"));
+            storyboard.Begin();
+
+        }
+        private void Grid_KeyDown(object sender, KeyEventArgs e)
+        { 
+            Animation(600, 6.0); 
+        }
+```
+
+
+```
+<!-- xaml -->
+<Rectangle Width="300"
+                   Height="300" 
+                   Fill="Coral" 
+                   RadiusX="150"
+                   RadiusY="150"
+                  Name="Circle"
+                   />
 ```
