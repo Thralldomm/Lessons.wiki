@@ -410,5 +410,229 @@ Aнимации по ключевым кадрам или фреймам
 
 ### PathGeometry
 
+PathGeometry позволяет создавать более сложные по характеру геометрии. PathGeometry содержит один или несколько компонентов PathFigure. Объект PathFigure в свою очередь формируется из PathSegment и бывают нескольких видов:
+
+* LineSegment задает отрезок прямой линии между двумя точками
+
+* ArcSegment задает дугу
+
+* BezierSegment задает кривую Безье
+
+* QuadraticBezierSegment задает квадратичную кривую Безье
+
+* PolyLineSegment задает сегмент из нескольких линий
+
+* PolyBezierSegment задает сегмент из нескольких кривых Безье
+
+* PolyQuadraticBezierSegment задает сегмент из нескольких квадратичных кривых Безье
+
+
+Свойства PathFigure:
+
+* StartPoint - точка начала первой фигуры
+
+* IsClosed - если значение равно true, то первая и последняя точки (если они не совпадают) соединяются
+
+* IsFilled - если значение равно true, то площадь внутри пути окрашивается кистью, заданной свойством Fill у объекта Path
+
+***
+
+#### LineSegment
+
+
+![LineSegment triangle](https://github.com/Thralldomm/Lessons/blob/main/line.png?raw=true)
+
+```
+<Path Fill="LightPink" Stroke="Blue">
+        <Path.Data>
+            <PathGeometry>
+                <PathFigure IsClosed="True" StartPoint="10,100">
+                    <LineSegment Point="100,100" />
+                    <LineSegment Point="100,50" />
+                </PathFigure>
+            </PathGeometry>
+        </Path.Data>
+    </Path>
+```
+***
+
+#### ArcSegment
+
+![ArcSegment arc](https://github.com/Thralldomm/Lessons/blob/main/arc.png?raw=true)
+
+```
+  <Path Stroke="DarkOliveGreen" Fill="Red">
+            <Path.Data>
+                <PathGeometry>
+                    <PathFigure IsClosed="True" StartPoint="50,100">
+                        <ArcSegment Point="450,150" Size="200,200" />
+                    </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+```
+
+Начальная точка - Start Point (PathFigure)
+Конечная точка - Point (ArcSegment)
+Размер окружностей, по которым строится дуга - Size (ArcSegment) 
+
+***
+
+#### BezierSegment
+
+Кривые Безье представляют линии, для построения которых применяются сложные математические преобразования
+
+![BezierSegment bez](https://github.com/Thralldomm/Lessons/blob/main/bez.png?raw=true)
+
+```
+   <Path Stroke="Blue">
+            <Path.Data>
+                <PathGeometry>
+                    <PathFigure StartPoint="100,100">
+                        <BezierSegment Point1="100,200" Point2="200,10" Point3="300,300" />
+                    </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+```
+
+Начальная точка - StartPoint (PathFigure)
+Для простой кривой Безье:
+   Point1, Point2 - промежуточные точки
+   Point3 - конечная точка
+Для квадратичной кривой:
+   Point2 - конечная точка
+   Point1 - промежуточная.
+***
+
+
+#### Сокращенная запись пути
+
+![Short](https://github.com/Thralldomm/Lessons/blob/main/socr.png?raw=true)
+
+```
+<Path Stroke="Red">
+    <Path.Data>
+        <PathGeometry>
+            <PathFigure StartPoint="20,170">
+                <LineSegment Point="50,170" />
+            </PathFigure>
+        </PathGeometry>
+    </Path.Data>
+</Path>
+```
+
+или 
+
+```
+<Path Stroke="Red">
+    <Path.Data>
+        <PathGeometry Figures="M 20,170 L 50,170 Z" />
+    </Path.Data>
+</Path>
+```
+
+или
+
+```
+<Path Data="M 20,170 L 50,170 Z" Stroke="Red" />
+```
+
+
+`M x,y` - Создает новый объект PathFigure и указывает на его начальную точку
+
+`Z` - Завершает фигуру и устанавливает свойство IsClosed в true. Если же не требуется завершать фигуру, то вместо Z употребляется буква M
+
+`L x,y` - Создает объект LineSegment до указанной точки
+
+`A raduisX, radiusY, degrees, isLargArc, IaClockwize, x,y` - Создает новый объект ArcSegment с соответствующими параметрами
+
+`С x1,y1,x2,y2,x,y` - Создает новый объект BezierSegment по указанным точкам
+
+`Q x1,y1, x,y` - Создает новый объект QuadraticBezierSegment по указанным точкам
+
+`S x1,y1, x,y` - Создает новый объект BezierSegment по указанным точкам
+
+
+***
 
 #### CS:
+
+![koordinat cs](https://github.com/Thralldomm/Lessons/blob/main/cs.png?raw=true)
+
+```
+public MainWindow()
+        {
+            InitializeComponent();
+
+            PathGeometry pathGeom = new PathGeometry();
+            Path p = new Path();
+
+            LineSegment vertLS = new LineSegment();
+            PathFigure vertPF = new PathFigure
+            {
+                StartPoint = new Point(10, 150)
+            };
+            vertLS.Point = new Point(10, 10);
+            vertPF.Segments.Add(vertLS);
+            pathGeom.Figures.Add(vertPF);
+
+            LineSegment horLS = new LineSegment();
+            PathFigure horPF = new PathFigure
+            {
+                StartPoint = new Point(10, 150)
+            };
+            horLS.Point = new Point(150, 150);
+            horPF.Segments.Add(horLS);
+            pathGeom.Figures.Add(horPF);
+
+            for (byte i = 2; i < 14; i++)
+            {
+                PathFigure pf = new PathFigure();
+                pf.StartPoint = new Point(i * 10, 155);
+                LineSegment a = new LineSegment();
+                a.Point = new Point(i * 10, 145);
+                pf.Segments.Add(a);
+                pathGeom.Figures.Add(pf);
+            }
+
+            for (byte i = 3; i < 15; i++)
+            {
+                PathFigure pf = new PathFigure();
+                pf.StartPoint = new Point(5, i * 10);
+                LineSegment a = new LineSegment();
+                a.Point = new Point(15, i * 10);
+                pf.Segments.Add(a);
+                pathGeom.Figures.Add(pf);
+            }
+
+            PolyLineSegment vertArr = new PolyLineSegment();
+            vertArr.Points = new PointCollection
+            {
+                new Point(10, 10),
+                new Point(15, 15)
+            };
+            PathFigure vertArrF = new PathFigure();
+            vertArrF.StartPoint = new Point(5, 15);
+            vertArrF.Segments.Add(vertArr);
+            pathGeom.Figures.Add(vertArrF);
+
+            PolyLineSegment horArr = new PolyLineSegment();
+            horArr.Points = new PointCollection
+            {
+                new Point(150, 150),
+                new Point(145, 155)
+            };
+            PathFigure horArrF = new PathFigure();
+            horArrF.StartPoint = new Point(145, 145);
+            horArrF.Segments.Add(horArr);
+            pathGeom.Figures.Add(horArrF);
+
+            p.Data = pathGeom;
+            p.Stroke = Brushes.Black;
+
+            grid1.Children.Add(p);
+        }
+```
+***
+
