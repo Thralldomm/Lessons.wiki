@@ -427,6 +427,7 @@ PathGeometry позволяет создавать более сложные п�
 * PolyQuadraticBezierSegment задает сегмент из нескольких квадратичных кривых Безье
 
 
+
 Свойства PathFigure:
 
 * StartPoint - точка начала первой фигуры
@@ -472,9 +473,9 @@ PathGeometry позволяет создавать более сложные п�
         </Path>
 ```
 
-Начальная точка - Start Point (PathFigure)
-Конечная точка - Point (ArcSegment)
-Размер окружностей, по которым строится дуга - Size (ArcSegment) 
+* Начальная точка - Start Point (PathFigure)
+* Конечная точка - Point (ArcSegment)
+* Размер окружностей, по которым строится дуга - Size (ArcSegment) 
 
 ***
 
@@ -496,19 +497,19 @@ PathGeometry позволяет создавать более сложные п�
         </Path>
 ```
 
-Начальная точка - StartPoint (PathFigure)
-Для простой кривой Безье:
-   Point1, Point2 - промежуточные точки
-   Point3 - конечная точка
-Для квадратичной кривой:
-   Point2 - конечная точка
-   Point1 - промежуточная.
+* Начальная точка - StartPoint (PathFigure)
+* Для простой кривой Безье:
+   - Point1, Point2 - промежуточные точки
+   - Point3 - конечная точка
+* Для квадратичной кривой:
+   - Point2 - конечная точка
+   - Point1 - промежуточная.
 ***
 
 
 #### Сокращенная запись пути
 
-![Short](https://github.com/Thralldomm/Lessons/blob/main/socr.png?raw=true)
+![Short](https://github.com/Thralldomm/Lessons/blob/main/sokr.png?raw=true)
 
 ```
 <Path Stroke="Red">
