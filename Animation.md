@@ -157,7 +157,13 @@
 
 * `FillBehavior`: определеяет поведение после окночания анимации. Если оно имеет значение Stop, то после окончания анимации объект возвращает прежние значения: buttonAnimation.FillBehavior = FillBehavior.Stop. Если же оно имеет значение HoldEnd, то анимация присваивает анимируемому свойству новое значение.
 
-* CComplited - обработчик события, при завершении анимации 
+* Complited - обработчик события, при завершении анимации 
+
+
+
+
+Одна анимация может работать только с одним свойством. Чтобы анимировать 2+ свойства, для каждого нужно создать отдельную анимацию
+
 
 ![blinking circle](https://github.com/Thralldomm/Lessons/blob/main/circle.gif?raw=true)
 
@@ -415,6 +421,86 @@ Aнимации по ключевым кадрам или фреймам
             </Rectangle>
         </Border>
 
+```
+
+
+
+![jumping circle using Key Frames](https://github.com/Thralldomm/Lessons/blob/main/keyf.gif?raw=true)
+
+
+
+Также можно указать:  KeyTime="66%"
+
+
+
+
+```
+ <Canvas Background="Black">
+        <Ellipse Width="20" Height="20" Canvas.Bottom="0" Canvas.Left="120">
+            <Ellipse.Fill>
+                <RadialGradientBrush RadiusX="1" RadiusY="1" GradientOrigin="0.3, 0.3">
+                    <GradientStop Color="White" Offset="0" />
+                    <GradientStop Color="Black" Offset="1" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+            <Ellipse.Triggers>
+                <EventTrigger RoutedEvent="Window.Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames
+                                Storyboard.TargetProperty="(Canvas.Bottom)"
+                                Duration="0:0:3" AutoReverse="True"
+                                RepeatBehavior="Forever" DecelerationRatio="1" >
+                                <LinearDoubleKeyFrame KeyTime="0%" Value="0" />
+                                <LinearDoubleKeyFrame KeyTime="33%" Value="60" />
+                                <LinearDoubleKeyFrame KeyTime="66%" Value="120" />
+                                <LinearDoubleKeyFrame KeyTime="99%" Value="180" />
+                            </DoubleAnimationUsingKeyFrames>
+
+                            <ColorAnimationUsingKeyFrames
+                                Storyboard.TargetProperty="Fill.GradientStops[1].Color"
+                                Duration="0:0:3" RepeatBehavior="Forever" AutoReverse="True">
+
+                                <ColorAnimationUsingKeyFrames.KeyFrames>
+                                    <LinearColorKeyFrame KeyTime="0:0:1" Value="Green" />
+                                    <LinearColorKeyFrame KeyTime="0:0:2" Value="Red" />
+                                </ColorAnimationUsingKeyFrames.KeyFrames>
+                            </ColorAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Ellipse.Triggers>
+        </Ellipse>
+    </Canvas>
+
+```
+
+
+Кроме линейных есть еще несколько видов кадров анимации:
+
+* Дискретные кадры, например, `DiscreteColorKeyFrame`, они обеспечивают резкую смену кадров.
+
+
+```
+<ColorAnimationUsingKeyFrames.KeyFrames>
+                                    <DiscreteColorKeyFrame KeyTime="0:0:1" Value="Green" />
+                                    <DiscreteColorKeyFrame KeyTime="0:0:2" Value="Red" />
+                                </ColorAnimationUsingKeyFrames.KeyFrames>
+```
+
+
+* Кадры, на основе сплайнов, например, `SplineDoubleKeyFrame`. В этом случае анимация строиться на основе кривой Безье. Свойство KeySpline определяет начальную и конечную точки участка сплайна. При чем начальная точка сплайна находится в начале координат (0,0), а конечная - в конце (1,1). Получаемый сплайн является отношением между временем (координата X) и анимируемым значением (координата Y).
+
+```
+<DoubleAnimationUsingKeyFrames
+        Storyboard.TargetProperty="(Canvas.Bottom)"
+        Duration="0:0:3" AutoReverse="True"
+        RepeatBehavior="Forever" DecelerationRatio="1" >
+    <SplineDoubleKeyFrame KeySpline="0,1 1,0" KeyTime="0%" Value="0" />
+    <SplineDoubleKeyFrame KeySpline="0,1 1,0" KeyTime="33%" Value="60" />
+    <SplineDoubleKeyFrame KeySpline="0,1 1,0" KeyTime="66%" Value="120" />
+    <SplineDoubleKeyFrame KeySpline="0,1 1,0" KeyTime="100%" Value="180" />
+</DoubleAnimationUsingKeyFrames>
 ```
 
 ***
