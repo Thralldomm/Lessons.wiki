@@ -231,3 +231,42 @@ public void Animation(int length, double repetition)
         </Border>
 
 ```
+
+***
+
+### ColorAnimation
+
+Выполняет анимацию значения свойства [Color] между двумя целевыми значениями с помощью линейной интерполяции в течение указанного времени [Duration] 
+
+![ColorAnimation rectangle](https://github.com/Thralldomm/Lessons/blob/main/color_anim.gif?raw=true)
+
+
+```
+ <Rectangle
+                Name="MyRectangle"
+                Width="100" 
+                Height="100"
+            Fill="Blue"
+                >
+            <Rectangle.Triggers>
+                <!-- Animates the rectangle's color(fill). -->
+                <EventTrigger RoutedEvent="Rectangle.MouseLeftButtonDown">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <ColorAnimation
+                                    Storyboard.TargetName="MyRectangle" 
+                                   Storyboard.TargetProperty="(Rectangle.Fill).(SolidColorBrush.Color)" 
+                                    FillBehavior="Stop" 
+                                To="Pink"
+                                AutoReverse="True"
+                                    Duration="0:0:2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Rectangle.Triggers>
+        </Rectangle>
+```
+
+
+***
+
