@@ -100,7 +100,8 @@
 ![blinking circle](https://github.com/Thralldomm/Lessons/blob/main/circle.gif?raw=true)
 
 
-#### CS:
+
+Just CS:
 ```
 // cs
 public void Animation(int length, double repetition)
@@ -127,7 +128,7 @@ public void Animation(int length, double repetition)
 ```
  
 ```
-<!-- xaml -->
+<!-- xaml for a circle -->
 <Rectangle Width="300"
                    Height="300" 
                    Fill="Coral" 
@@ -138,7 +139,7 @@ public void Animation(int length, double repetition)
 ```
 
 
-#### XAML:
+Just XAML:
 
 ```
  <Rectangle
@@ -270,3 +271,33 @@ public void Animation(int length, double repetition)
 
 ***
 
+### ThicknessAnimation (Margin)
+
+![ThicknessAnimation rectangle](https://github.com/Thralldomm/Lessons/blob/main/thick_anim.gif?raw=true)
+
+
+```
+<Rectangle
+                Name="MyRectangle"
+                Width="100" 
+                Height="100"
+            Margin="0 100 200 0"
+            Fill="Blue"
+                >
+            <Rectangle.Triggers>
+                <!-- Animates the rectangle's color(fill). -->
+                <EventTrigger RoutedEvent="Rectangle.MouseLeftButtonDown">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <ThicknessAnimation
+                                    Storyboard.TargetName="MyRectangle" 
+                                   Storyboard.TargetProperty="(Rectangle.Margin)" 
+                                    To="300 100 200 0" 
+                                AutoReverse="True"
+                                    Duration="0:0:2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Rectangle.Triggers>
+        </Rectangle>
+```
