@@ -392,3 +392,18 @@ Aнимации по ключевым кадрам или фреймам
         </Border>
 
 ```
+
+***
+ 
+## TypeAnimationUsingPath
+
+Классы, которые используют для анимации объект PathGeometry
+
+* DoubleAnimationUsingPath
+
+* MatrixAnimationUsingPath
+
+* PointAnimationUsingPath
+
+
+***
