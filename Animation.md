@@ -136,8 +136,57 @@
 
 ### Double Animation + Storyboard
 
+
+* `From`: начальное значение, с которого будет начинается анимация
+
+* `To`: конечное значение
+
+* `Duration`: время анимации в виде объекта TimeSpan
+
+* `By`: значение, которое указывает, насколько должно увеличиться анимируемое свойство. Свойство By используется вместо свойства To
+
+* `RepeatBehavior`: позволяет установить, как анимация будет повторяться
+
+* `AccelerationRatio`: задает ускорение анимации
+
+* `DecelerationRatio`: устанавливает замедление анимации
+
+* `SpeedRatio`: устанавливает скорость анимации. По умолчанию значение 1.0
+
+* `AutoReverse`: при значении true анимация выполняется в противоположную сторону
+
+* `FillBehavior`: определеяет поведение после окночания анимации. Если оно имеет значение Stop, то после окончания анимации объект возвращает прежние значения: buttonAnimation.FillBehavior = FillBehavior.Stop. Если же оно имеет значение HoldEnd, то анимация присваивает анимируемому свойству новое значение.
+
+* CComplited - обработчик события, при завершении анимации 
+
 ![blinking circle](https://github.com/Thralldomm/Lessons/blob/main/circle.gif?raw=true)
 
+Just XAML:
+
+```
+ <Rectangle
+                Name="MyRectangle"
+                Width="100" 
+                Height="100"
+                Fill="Blue">
+            <Rectangle.Triggers>
+                <!-- Animates the rectangle's opacity. -->
+                <EventTrigger RoutedEvent="Rectangle.Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation
+                                    Storyboard.TargetName="MyRectangle" 
+                                    Storyboard.TargetProperty="Opacity"
+                                    From="1.0" To="0.0" Duration="0:0:5" 
+                                    AutoReverse="True" RepeatBehavior="Forever"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Rectangle.Triggers>
+        </Rectangle>
+
+
+```
 
 
 Just CS:
@@ -178,32 +227,7 @@ public void Animation(int length, double repetition)
 ```
 
 
-Just XAML:
 
-```
- <Rectangle
-                Name="MyRectangle"
-                Width="100" 
-                Height="100"
-                Fill="Blue">
-            <Rectangle.Triggers>
-                <!-- Animates the rectangle's opacity. -->
-                <EventTrigger RoutedEvent="Rectangle.Loaded">
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <DoubleAnimation
-                                    Storyboard.TargetName="MyRectangle" 
-                                    Storyboard.TargetProperty="Opacity"
-                                    From="1.0" To="0.0" Duration="0:0:5" 
-                                    AutoReverse="True" RepeatBehavior="Forever"/>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger>
-            </Rectangle.Triggers>
-        </Rectangle>
-
-
-```
 
 ***
  
