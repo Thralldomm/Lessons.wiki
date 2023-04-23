@@ -1,1 +1,1 @@
-Welcome to the Lessons wiki!
+Learning about C# Graphics using WPF
